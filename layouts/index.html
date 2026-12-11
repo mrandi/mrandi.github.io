@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      let theme = systemTheme;
+      let hasUserTheme = false;
+
+      try {
+        const savedTheme = window.localStorage.getItem("mrandi-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          theme = savedTheme;
+          hasUserTheme = true;
+        }
+      } catch (error) {
+        root.dataset.themeStorageError = "true";
+        console.error("Could not read the saved theme preference; using the system setting.", error);
+      }
+
+      root.dataset.theme = theme;
+      root.dataset.themePreference = hasUserTheme ? "user" : "system";
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
+  <link rel="shortcut icon" href="https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f9d9-1f3fd-200d-2642-fe0f.png">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f9d9-1f3fd-200d-2642-fe0f.png" sizes="192x192">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f9d9-1f3fd-200d-2642-fe0f.png">
+  <script src="{{ "js/theme.js" | relURL }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="avatar" src="{{ .Params.avatar }}" alt="Portrait of {{ .Title }}">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.803.397Z" />
+        </svg>
+        <svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <p class="visually-hidden" id="theme-status" role="status" aria-live="polite"></p>
+  <main id="main" class="wrapper">
+    <section class="profile" aria-labelledby="profile-name">
+      <h1 id="profile-name">{{ .Title }}</h1>
+      <p class="role">{{ .Params.role }}</p>
+      <p class="location">
+        <a href="{{ .Params.locationURL }}" target="_blank" rel="noopener noreferrer">
+          <svg class="location-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span class="location-text">{{ .Params.location }}</span>
+        </a>
+      </p>
+    </section>
+
+    <blockquote>
+      <p>{{ .Params.quote }}</p>
+      <cite>– {{ .Params.quoteAuthor }}</cite>
+    </blockquote>
+
+    <div class="intro">
+      {{ .Content }}
+    </div>
+
+    <section aria-label="Social links">
+      <ul class="social-links">
+        <li>
+          <a href="{{ .Params.linkedinURL }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="{{ .Params.githubURL }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub, {{ .Params.githubHandle }}" title="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>
