@@ -1,0 +1,7 @@
+baseURL = "https://mrandi.github.io/"
+locale = "en-US"
+title = "Mik's Page"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "The personal website of Michele Randi."
